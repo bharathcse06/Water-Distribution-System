@@ -5,9 +5,11 @@ import react from '@vitejs/plugin-react';
 
 function loadDevSeedPasswords() {
   const envPath = path.resolve(__dirname, '../backend/.env');
+  const examplePath = path.resolve(__dirname, '../backend/.env.example');
+  const targetPath = fs.existsSync(envPath) ? envPath : examplePath;
   const result = { admin: '', operator: '', technician: '' };
-  if (!fs.existsSync(envPath)) return result;
-  const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+  if (!fs.existsSync(targetPath)) return result;
+  const lines = fs.readFileSync(targetPath, 'utf8').split(/\r?\n/);
   for (const line of lines) {
     const m = line.match(/^\s*(SEED_ADMIN_PASSWORD|SEED_OPERATOR_PASSWORD|SEED_TECHNICIAN_PASSWORD)\s*=\s*(.+)\s*$/);
     if (!m) continue;
